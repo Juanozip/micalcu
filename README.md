@@ -1,4 +1,4 @@
-# Calculadora Científica · FastAPI
+# micalcu · Calculadora Científica (FastAPI)
 
 WebApp simple de calculadora científica: frontend HTML/CSS/JS servido por una API **FastAPI** que corre sobre **Uvicorn**, empaquetada con **Docker**.
 
@@ -64,3 +64,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/evaluate -ContentT
 ```powershell
 pytest -q
 ```
+
+## Licencia
+
+Apache 2.0 — ver [LICENSE](LICENSE).
