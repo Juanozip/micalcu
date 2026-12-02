@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora Científica</title>
+  <meta name="description" content="Calculadora científica web con API FastAPI">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">∑</span>
+      <h1>Calculadora Científica</h1>
+    </div>
+    <nav class="top-actions">
+      <a class="link" href="/docs" target="_blank" rel="noopener">API Docs</a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="calc" aria-label="Calculadora">
+      <div class="display">
+        <div class="display-meta">
+          <span id="angleBadge" class="badge">DEG</span>
+          <span id="secondBadge" class="badge badge-muted" hidden>2nd</span>
+          <span id="status" class="status" aria-live="polite"></span>
+        </div>
+        <label for="expr" class="sr-only">Expresión</label>
+        <input id="expr" class="expr" type="text" inputmode="none" autocomplete="off"
+               spellcheck="false" placeholder="0" maxlength="500">
+        <output id="result" class="result" aria-live="polite">0</output>
+      </div>
+
+      <div class="keys" id="keys">
+        <button class="key fn" data-action="second" id="secondKey">2nd</button>
+        <button class="key fn" data-action="angle" id="angleKey">DEG</button>
+        <button class="key fn" data-insert="(">(</button>
+        <button class="key fn" data-insert=")">)</button>
+        <button class="key danger" data-action="clear">AC</button>
+
+        <button class="key fn" data-insert="sin(" data-insert2="asin(" data-label2="sin⁻¹">sin</button>
+        <button class="key fn" data-insert="cos(" data-insert2="acos(" data-label2="cos⁻¹">cos</button>
+        <button class="key fn" data-insert="tan(" data-insert2="atan(" data-label2="tan⁻¹">tan</button>
+        <button class="key fn" data-insert="ln(" data-insert2="exp(" data-label2="eˣ">ln</button>
+        <button class="key fn" data-insert="log(" data-insert2="10^(" data-label2="10ˣ">log</button>
+
+        <button class="key fn" data-insert="^2" data-insert2="^3" data-label="x²" data-label2="x³">x²</button>
+        <button class="key fn" data-insert="^" data-insert2="root(" data-label="xʸ" data-label2="ʸ√x">xʸ</button>
+        <button class="key fn" data-insert="√(" data-insert2="∛(" data-label2="∛">√</button>
+        <button class="key fn" data-insert="!" data-insert2="ncr(" data-label="n!" data-label2="nCr">n!</button>
+        <button class="key fn" data-action="backspace" aria-label="Borrar">⌫</button>
+
+        <button class="key fn" data-insert="π" data-insert2="phi" data-label2="φ">π</button>
+        <button class="key num" data-insert="7">7</button>
+        <button class="key num" data-insert="8">8</button>
+        <button class="key num" data-insert="9">9</button>
+        <button class="key op" data-insert="÷">÷</button>
+
+        <button class="key fn" data-insert="e" data-insert2="abs(" data-label2="|x|">e</button>
+        <button class="key num" data-insert="4">4</button>
+        <button class="key num" data-insert="5">5</button>
+        <button class="key num" data-insert="6">6</button>
+        <button class="key op" data-insert="×">×</button>
+
+        <button class="key fn" data-insert="%" data-label="mod">mod</button>
+        <button class="key num" data-insert="1">1</button>
+        <button class="key num" data-insert="2">2</button>
+        <button class="key num" data-insert="3">3</button>
+        <button class="key op" data-insert="−">−</button>
+
+        <button class="key fn" data-insert="ans" data-label="Ans">Ans</button>
+        <button class="key num" data-insert="0">0</button>
+        <button class="key num" data-insert=".">.</button>
+        <button class="key fn" data-insert=",">,</button>
+        <button class="key op" data-insert="+">+</button>
+
+        <button class="key equals" data-action="equals">=</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Historial</h2>
+          <button id="clearHistory" class="text-btn" type="button">Limpiar</button>
+        </div>
+        <ul id="history" class="history"></ul>
+        <p id="historyEmpty" class="empty">Aún no hay cálculos. Tus resultados aparecerán aquí.</p>
+      </section>
+
+      <details class="panel help">
+        <summary>Atajos y funciones</summary>
+        <ul class="tips">
+          <li><kbd>Enter</kbd> calcula, <kbd>Esc</kbd> borra todo.</li>
+          <li>Escribe libremente: <code>2pi</code>, <code>3(4+1)</code>, <code>5!</code>, <code>2^10</code>.</li>
+          <li>Dos argumentos: <code>log(8, 2)</code>, <code>root(27, 3)</code>, <code>ncr(5, 2)</code>.</li>
+          <li>Haz clic en un resultado del historial para reutilizarlo.</li>
+        </ul>
+        <div id="fnList" class="fn-list"></div>
+      </details>
+    </aside>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
